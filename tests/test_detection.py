@@ -1,5 +1,13 @@
 import pytest
-from app.detection import detect_onu_los, detect_pppoe_drop, detect_optical_high_loss, detect_brownout, estimate_fault_km
+
+from app.detection import (
+    detect_brownout,
+    detect_onu_los,
+    detect_optical_high_loss,
+    detect_pppoe_drop,
+    estimate_fault_km,
+)
+
 
 def test_onu_los_alerts_only_non_online():
     alerts = detect_onu_los([{"onu_id": "a", "status": "ONLINE"}, {"onu_id": "b", "status": "LOS"}])

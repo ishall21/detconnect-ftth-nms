@@ -1,5 +1,6 @@
 from app.models import Alert
 
+
 def detect_onu_los(onus: list[dict]) -> list[Alert]:
     alerts = []
     for onu in onus:
