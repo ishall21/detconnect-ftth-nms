@@ -1,4 +1,11 @@
-from app.detection import detect_onu_los, detect_pppoe_drop, detect_optical_high_loss, detect_brownout, estimate_fault_km
+from app.detection import (
+    detect_brownout,
+    detect_onu_los,
+    detect_optical_high_loss,
+    detect_pppoe_drop,
+    estimate_fault_km,
+)
+
 
 def main():
     alerts = detect_onu_los([
