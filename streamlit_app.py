@@ -89,7 +89,16 @@ if payload is None:
 
 st.title("DETCONNECT FTTH NMS")
 st.caption(f"Telemetry source: **{source_label}**  •  Refresh setting: {refresh}s")
-st.warning("DEMO MODE: dashboard values are sample telemetry unless a compatible API endpoint is configured.", icon="⚠️") if source_label.startswith("Demo") or source_label.startswith("API unavailable") else st.success("Connected to dashboard API")
+
+if source_label.startswith("Demo") or source_label.startswith("API unavailable"):
+    st.warning(
+        "DEMO MODE: Dashboard values are sample telemetry "
+        "unless a compatible API endpoint is configured.",
+        icon="⚠️",
+    )
+else:
+    st.success("Connected to dashboard API")
+
 
 summary = payload.get("summary", {})
 if page == "Overview":
