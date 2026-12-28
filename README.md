@@ -1,19 +1,17 @@
-# DETCONNECT FTTH NMS — GitHub Starter
+# DETCONNECT FTTH NMS Dashboard (Streamlit)
 
-Starter for FTTH monitoring, testing, integration, and detection.
-Includes offline unit tests and GitHub Actions CI for ONU LOS, PPPoE drops,
-optical high-loss, brownout telemetry, and OTDR/GIS kilometer estimate logic.
+## Run in GitHub Codespaces
+Open the Codespaces terminal in the repository directory, then:
 
-## Quick start
 ```bash
-pip install -r requirements.txt
-pytest -q
-python -m app.demo
+python -m pip install -r dashboard/requirements.txt
+streamlit run dashboard/streamlit_app.py --server.address 0.0.0.0
 ```
 
-## Production notes
-BDCOM GP3600-16B MIB/OIDs must be verified against the exact firmware. Use SNMPv3 authPriv.
-Use a read-only MikroTik API account. Keep secrets in GitHub Secrets or a secure NOC vault.
-Prefer a secured self-hosted runner inside the NOC network. SNMP alone does not localize a
-fiber break by kilometer; OTDR data and calibrated GIS route chainage are required.
-Live adapters in this starter are intentionally placeholders.
+Codespaces should detect port **8501**. In the **Ports** tab, set port 8501 visibility as appropriate (Private recommended), then click **Open in Browser**.
+
+## Pages
+Overview, OLT Monitoring, ONU/LOS, PPPoE Subscribers, Optical/Power, Events & Detection, Integration.
+
+## Important
+The UI currently shows clearly labeled sample data by default. It does not yet directly poll your BDCOM OLT or MikroTik routers. To use real telemetry, set `DET_NMS_API_URL` and optional `DET_NMS_API_TOKEN` to a secured backend implementing `GET /api/v1/dashboard` and returning the JSON sections described in the Integration page. Implement the backend with validated BDCOM SNMP MIB/OIDs and read-only RouterOS API access. Never commit secrets or expose network management ports publicly.
